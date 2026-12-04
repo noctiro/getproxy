@@ -65,3 +65,5 @@ proxy "socks5" "https://cdn.jsdelivr.net/gh/hookzof/socks5_list@master/proxy.txt
 
 cd $BDIR
 printf '\033[0;31;32m%b\033[0m' "\nDone!\n"
+
+66.252.54.34:1080
