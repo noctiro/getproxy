@@ -5,37 +5,52 @@ on:
   schedule:
     - cron: '0 */6 * * *'
 
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   Update:
     runs-on: ubuntu-latest
     steps:
-    - name: Checkout
-      uses: actions/checkout@v2
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
-    - name: Privilege
-      run: |
-        chmod u+x start.sh
+      - name: Fetch proxies
+        run: sh start.sh
 
-    - name: Start
-      run: |
-        sh start.sh
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-    - name: Deploy
-      if: success()
-      uses: crazy-max/ghaction-github-pages@v2
-      with:
-        build_dir: /
-        target_branch: master
-        keep_history: false
-        allow_empty_commit: false
-        commit_message: AutoUpdate
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        
-    - name: Delete workflow runs
-      uses: Mattraks/delete-workflow-runs@v2
-      with:
-        token: ${{ github.token }}
-        repository: ${{ github.repository }}
-        retain_days: 1
-        keep_minimum_runs: 1
+          git add -A file/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+
+          LAST_MSG=$(git log -1 --pretty=%s)
+          LAST_AUTHOR=$(git log -1 --pretty=%an)
+
+          if [ "$LAST_MSG" = "AutoUpdate" ] && [ "$LAST_AUTHOR" = "github-actions[bot]" ]; then
+            git commit --amend --allow-empty -m "AutoUpdate"
+            git push --force-with-lease
+          else
+            git commit -m "AutoUpdate"
+            git push
+          fi
+
+      - name: Clean old workflow runs
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run list --workflow=update.yml --status completed --limit 100 --json databaseId --jq '.[1:][].databaseId' \
+            | xargs -r -n1 gh run delete

@@ -1,35 +1,33 @@
-<div align="right">
-  Language:
-  🇨🇳
-  <a title="Chinese" href="/README_EN.md">🇺🇸</a>
-</div>
-
 # Get Proxy
 
-自动从互联网收集代理链接的脚本，类型有http,https,socks4,sock5
+Scripts that automatically collect proxy lists from the Internet, supporting `http`, `https`, `socks4`, and `socks5` (auto-updated every 6 hours).
 
-## 使用
+自动从互联网收集代理列表的脚本，支持 `http`、`https`、`socks4`、`socks5`（每 6 小时自动更新）。
 
-### 在线下载
+## Proxy Lists / 代理列表
 
-- `https://cdn.jsdelivr.net/gh/ObcbO/getproxy/file/all.txt`
-- `https://cdn.jsdelivr.net/gh/ObcbO/getproxy/file/http.txt`
-- `https://cdn.jsdelivr.net/gh/ObcbO/getproxy/file/http_with_protocol.txt`
-- `https://cdn.jsdelivr.net/gh/ObcbO/getproxy/file/https.txt`
-- `https://cdn.jsdelivr.net/gh/ObcbO/getproxy/file/https_with_protocol.txt`
-- `https://cdn.jsdelivr.net/gh/ObcbO/getproxy/file/socks4.txt`
-- `https://cdn.jsdelivr.net/gh/ObcbO/getproxy/file/socks4_with_protocol.txt`
-- `https://cdn.jsdelivr.net/gh/ObcbO/getproxy/file/socks5.txt`
-- `https://cdn.jsdelivr.net/gh/ObcbO/getproxy/file/socks5_with_protocol.txt`
+| Protocol | Plain (`IP:PORT`) | With Protocol (`proto://IP:PORT`) |
+| --- | --- | --- |
+| All | - | [all.txt](https://cdn.jsdelivr.net/gh/noctiro/getproxy/file/all.txt) |
+| HTTP | [http.txt](https://cdn.jsdelivr.net/gh/noctiro/getproxy/file/http.txt) | [http_with_protocol.txt](https://cdn.jsdelivr.net/gh/noctiro/getproxy/file/http_with_protocol.txt) |
+| HTTPS | [https.txt](https://cdn.jsdelivr.net/gh/noctiro/getproxy/file/https.txt) | [https_with_protocol.txt](https://cdn.jsdelivr.net/gh/noctiro/getproxy/file/https_with_protocol.txt) |
+| SOCKS4 | [socks4.txt](https://cdn.jsdelivr.net/gh/noctiro/getproxy/file/socks4.txt) | [socks4_with_protocol.txt](https://cdn.jsdelivr.net/gh/noctiro/getproxy/file/socks4_with_protocol.txt) |
+| SOCKS5 | [socks5.txt](https://cdn.jsdelivr.net/gh/noctiro/getproxy/file/socks5.txt) | [socks5_with_protocol.txt](https://cdn.jsdelivr.net/gh/noctiro/getproxy/file/socks5_with_protocol.txt) |
 
-### 脚本使用
+## Script Usage / 脚本使用
 
-#### Windows
+### Windows
 
-1. 下载 `https://raw.githubusercontent.com/ObcbO/getproxy/master/start.bat`
-2. 双击运行 / 终端执行`start.bat`
-   
-#### Linux/Android
+1. Download `https://cdn.jsdelivr.net/gh/noctiro/getproxy/start.bat`
+2. Double-click to run, or execute `start.bat` in terminal（双击运行或在终端执行 `start.bat`）.
 
-1. 下载 `https://cdn.jsdelivr.net/gh/ObcbO/getproxy/start.sh`
-2. 双击运行 / 终端执行`sh start.sh`
+### Linux / macOS / FreeBSD (Unix-like)
+
+1. Download `https://cdn.jsdelivr.net/gh/noctiro/getproxy/start.sh`
+2. Execute `sh start.sh` in terminal（在终端执行 `sh start.sh`）.
+
+## License
+
+This project is dedicated to the public domain under the [CC0 1.0 Universal](LICENSE) license.
+
+本项目基于 [CC0 1.0 Universal](LICENSE) 协议发布至公共领域。
