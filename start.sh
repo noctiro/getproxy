@@ -77,7 +77,6 @@ proxy "socks5" "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/so
 proxy "socks5" "https://api.proxyscrape.com/v2/?request=getproxies&protocol=socks5&timeout=10000&country=all&simplified=true"
 proxy "socks5" "https://cdn.jsdelivr.net/gh/monosans/proxy-list@main/proxies/socks5.txt"
 proxy "socks5" "https://cdn.jsdelivr.net/gh/clarketm/proxy-list@master/proxy-list-raw.txt"
-proxy "socks5" "https://cdn.jsdelivr.net/gh/manuGMG/proxy-365@main/SOCKS5.txt"
 proxy "socks5" "https://caliph.my.id/proxy/socks5.txt"
 proxy "socks5" "https://cdn.jsdelivr.net/gh/hookzof/socks5_list@master/proxy.txt"
 
